@@ -50,7 +50,18 @@ h2{color:var(--gold);font-weight:500;font-size:clamp(26px,6vw,36px);line-height:
 .tarot:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 16px 30px #0009}
 .tarot .ornament{font-size:clamp(25px,7vw,38px)}
 .tarot .tap{font:10px Arial,sans-serif;letter-spacing:.16em}
-.tarot.revealed{background:linear-gradient(145deg,#e0c68d,#9a2941);color:#24121a;animation:reveal .45s ease}
+
+.tarot.launch-fire{animation:sourceBurn .72s ease-in forwards!important}
+.tarot.launch-sky,.tarot.launch-wind{animation:sourceFly .72s cubic-bezier(.2,.8,.2,1) forwards!important}
+.tarot.launch-water{animation:sourceWave .72s ease-in-out forwards!important}
+.tarot.launch-nature{animation:sourceGrow .72s ease-in-out forwards!important}
+.tarot.launch-sun{animation:sourceSun .72s ease-in forwards!important}
+@keyframes sourceBurn{0%{filter:brightness(1);transform:scale(1)}35%{filter:brightness(2) sepia(1);transform:scale(1.08) rotate(4deg)}100%{filter:brightness(2) blur(8px);transform:scale(.65) rotate(-12deg);opacity:0}}
+@keyframes sourceFly{0%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-70px) rotate(16deg) scale(1.12)}100%{transform:translateY(-130px) rotate(28deg) scale(.5);opacity:0}}
+@keyframes sourceWave{0%{transform:scale(1)}35%{transform:scale(1.08) skewX(5deg);filter:hue-rotate(90deg)}100%{transform:scale(.7) skewX(-10deg);opacity:0;filter:blur(8px)}}
+@keyframes sourceGrow{50%{transform:scale(1.15);filter:brightness(1.5)}100%{transform:scale(.5);opacity:0}}
+@keyframes sourceSun{50%{transform:scale(1.2);filter:brightness(1.8)}100%{transform:scale(.6);opacity:0}}
+\n.tarot.revealed{background:linear-gradient(145deg,#e0c68d,#9a2941);color:#24121a;animation:reveal .45s ease}
 @keyframes reveal{from{transform:scale(.92) rotate(-3deg);opacity:.5}to{transform:scale(1);opacity:1}}
 .tarot .card-name{font:700 clamp(10px,2.7vw,13px)/1.3 Arial,sans-serif;letter-spacing:.04em;text-align:center;padding:0 3px}
 #reading{color:var(--muted);font:15px/1.7 Arial,sans-serif;min-height:54px;max-width:560px;margin:14px auto 20px}
@@ -139,7 +150,8 @@ footer{text-align:center;padding:28px 16px 38px;border-top:1px solid #68404a;col
 <div class="contact-actions"><a class="btn whats" href="https://wa.me/5566996323229?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20no%20Templo%20Sagrado." target="_blank" rel="noopener">☏ Agendar pelo WhatsApp</a><a class="btn call" href="tel:+5566996323229">☎ Ligar para Isabelly</a></div>
 <p class="note">As leituras são oferecidas como prática espiritual e de entretenimento; não substituem orientação médica, psicológica, jurídica ou financeira.</p></section>
 </main>
-<div class="reveal-stage" id="revealStage" aria-hidden="true"><div class="stage-glow"></div><div class="stage-particles" id="stageParticles"></div><button class="hero-card" id="heroCard" type="button" aria-label="Toque para devolver a carta ao lugar"><span class="hero-creature" id="heroCreature"></span><span class="hero-symbol" id="heroSymbol">✧</span><strong id="heroTitle"></strong><span class="hero-message" id="heroMessage"></span><span class="return-hint">TOQUE NA CARTA PARA VOLTAR</span></button></div>\n<footer>☾ TEMPLO SAGRADO ☽<br>Um espaço de acolhimento, simbolismo e reflexão.</footer>
+<div class="reveal-stage" id="revealStage" aria-hidden="true"><div class="stage-glow"></div><div class="stage-particles" id="stageParticles"></div><button class="hero-card" id="heroCard" type="button" aria-label="Toque para devolver a carta ao lugar"><span class="hero-creature" id="heroCreature"></span><span class="hero-symbol" id="heroSymbol">✧</span><strong id="heroTitle"></strong><span class="hero-message" id="heroMessage"></span><span class="return-hint">TOQUE NA CARTA PARA VOLTAR</span></button></div>
+<footer>☾ TEMPLO SAGRADO ☽<br>Um espaço de acolhimento, simbolismo e reflexão.</footer>
 <script>
 const messages=[
 {name:"A Estrela",symbol:"✦",creature:"🦅",effect:"sky",message:"Renovação, esperança e confiança no caminho."},
@@ -151,8 +163,27 @@ const messages=[
 ];
 let activeCard=null;
 function makeParticles(){const host=document.getElementById("stageParticles");host.innerHTML="";for(let i=0;i<48;i++){const p=document.createElement("i");p.style.setProperty("--x",Math.random()*100+"%");p.style.setProperty("--s",(3+Math.random()*9)+"px");p.style.setProperty("--d",(1.4+Math.random()*2.5)+"s");p.style.setProperty("--drift",(Math.random()*180-90)+"px");if(activeCard.effect==="fire")p.style.setProperty("--particle",i%2?"#ff7a22":"#ffe08a");if(activeCard.effect==="water")p.style.setProperty("--particle",i%2?"#8deaff":"#efffff");host.appendChild(p)}}
-function closeReveal(){const stage=document.getElementById("revealStage");stage.classList.add("closing");setTimeout(()=>{stage.classList.remove("active","closing","fire","sky","water","nature","sun","wind");stage.setAttribute("aria-hidden","true");if(activeCard){activeCard.el.classList.remove("revealed");activeCard.el.innerHTML=activeCard.original;activeCard=null}},460)}
-function reveal(el){if(activeCard)return;const m=messages[Math.floor(Math.random()*messages.length)];activeCard={el,original:el.innerHTML,effect:m.effect};el.classList.add("revealed");el.innerHTML='<span class="ornament">'+m.symbol+'</span><span class="card-name">'+m.name+'</span>';const stage=document.getElementById("revealStage");stage.classList.remove("fire","sky","water","nature","sun","wind");stage.classList.add(m.effect);document.getElementById("heroCreature").textContent=m.creature;document.getElementById("heroSymbol").textContent=m.symbol;document.getElementById("heroTitle").textContent=m.name;document.getElementById("heroMessage").textContent=m.message;stage.classList.add("active");stage.setAttribute("aria-hidden","false");makeParticles();document.getElementById("reading").textContent="Carta revelada: "+m.name+". Toque na carta ampliada para devolvê-la ao lugar."}
+function closeReveal(){const stage=document.getElementById("revealStage");stage.classList.add("closing");setTimeout(()=>{stage.classList.remove("active","closing","fire","sky","water","nature","sun","wind");stage.setAttribute("aria-hidden","true");if(activeCard){activeCard.el.classList.remove("revealed","launch-fire","launch-sky","launch-water","launch-wind","launch-nature","launch-sun");activeCard.el.innerHTML=activeCard.original;activeCard=null}},460)}
+function reveal(el){
+if(activeCard)return;
+const m=messages[Math.floor(Math.random()*messages.length)];
+activeCard={el,original:el.innerHTML,effect:m.effect};
+el.classList.add("launch-"+m.effect);
+const stage=document.getElementById("revealStage");
+stage.classList.remove("fire","sky","water","nature","sun","wind");
+stage.classList.add(m.effect);
+document.getElementById("heroCreature").textContent=m.creature;
+document.getElementById("heroSymbol").textContent=m.symbol;
+document.getElementById("heroTitle").textContent=m.name;
+document.getElementById("heroMessage").textContent=m.message;
+makeParticles();
+document.getElementById("reading").textContent="A carta está sendo revelada...";
+setTimeout(()=>{
+stage.classList.add("active");
+stage.setAttribute("aria-hidden","false");
+document.getElementById("reading").textContent="Carta revelada: "+m.name+". Toque na carta ampliada para devolvê-la ao lugar.";
+},620)
+}
 document.getElementById("heroCard").addEventListener("click",closeReveal);
 function resetCards(){if(activeCard)return;document.querySelectorAll(".tarot").forEach((el,i)=>{el.classList.remove("revealed");el.innerHTML='<span class="ornament">'+["☾","✧","☼"][i]+'</span><span class="tap">✧ TOQUE ✧</span>'});document.getElementById("reading").textContent="As cartas foram embaralhadas. Escolha uma novamente."}
 function book(service){const msg="Olá, Isabelly! Gostaria de agendar: "+service+". O atendimento é online. Pode me informar os horários disponíveis?";window.open("https://wa.me/5566996323229?text="+encodeURIComponent(msg),"_blank","noopener")}
