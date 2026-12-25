@@ -139,6 +139,14 @@ footer{text-align:center;padding:28px 16px 38px;border-top:0;color:var(--muted);
 .tarot .ornament{display:block}
 @media(max-width:430px){.reveal-stage{padding:14px}.hero-card{width:min(82vw,340px);height:min(70dvh,560px);min-height:390px;padding:24px 18px;gap:16px}.hero-message{font-size:16px;line-height:1.7;max-width:270px}#heroTitle{font-size:30px}}
 
+
+.daily-timer{min-height:25px;margin:10px auto 0;color:var(--gold);font:12px/1.6 Arial,sans-serif;letter-spacing:.04em}
+.tarot:disabled{cursor:default;opacity:.86}
+.tarot:disabled:hover{transform:none;box-shadow:0 10px 25px #0008}
+.tarot.chosen{border-color:#f5d995;box-shadow:0 0 0 3px #dfc18433,0 12px 28px #0008}
+.tarot.locked{filter:saturate(.7)}
+.tarot .card-name{font:700 clamp(10px,2.7vw,13px)/1.3 Arial,sans-serif;letter-spacing:.04em;text-align:center;padding:0 3px}
+
 </style>
 </head>
 <body>
@@ -155,14 +163,14 @@ footer{text-align:center;padding:28px 16px 38px;border-top:0;color:var(--muted);
 <article class="service-card"><div class="symbol">✧</div><h3>Tiragem rápida</h3><p>Três cartas ou uma pergunta objetiva para uma orientação breve.</p><div class="price">R$ 35</div><button class="btn" onclick="book('Tiragem rápida — R$ 35')">Agendar consulta</button></article>
 <article class="service-card"><div class="symbol">☽</div><h3>Pergunta objetiva</h3><p>Uma pergunta de sim ou não para reflexão sobre uma dúvida pontual.</p><div class="price">R$ 20</div><button class="btn" onclick="book('Pergunta objetiva — R$ 20')">Agendar consulta</button></article>
 </section>
-<section class="section"><h2>Escolha uma carta</h2><p class="section-lead">Toque nas cartas para revelar mensagens simbólicas.</p>
+<section class="section"><h2>Mensagem do dia</h2><p class="section-lead">Três cartas são apresentadas a cada dia. Escolha apenas uma para receber sua mensagem simbólica. Uma nova escolha fica disponível após 24 horas.</p>
 <div class="spread">
-<button class="tarot" onclick="reveal(this,0)" aria-label="Revelar carta do fogo"><span class="ornament">🔥</span><span class="tap">TOQUE PARA REVELAR</span></button>
-<button class="tarot" onclick="reveal(this,1)" aria-label="Revelar carta da águia"><span class="ornament">🦅</span><span class="tap">TOQUE PARA REVELAR</span></button>
-<button class="tarot" onclick="reveal(this,2)" aria-label="Revelar carta da água"><span class="ornament">🌊</span><span class="tap">TOQUE PARA REVELAR</span></button>
+<button class="tarot" onclick="reveal(this,0)" aria-label="Escolher a primeira carta"><span class="ornament">✧</span><span class="tap">ESCOLHER</span></button>
+<button class="tarot" onclick="reveal(this,1)" aria-label="Escolher a segunda carta"><span class="ornament">☾</span><span class="tap">ESCOLHER</span></button>
+<button class="tarot" onclick="reveal(this,2)" aria-label="Escolher a terceira carta"><span class="ornament">✥</span><span class="tap">ESCOLHER</span></button>
 </div>
-<div id="reading" aria-live="polite">Sua mensagem aguarda. Escolha uma carta para começar.</div>
-<button class="btn shuffle" onclick="resetCards()">⟲ Embaralhar novamente</button>
+<div id="reading" aria-live="polite">Escolha com calma. Você terá uma única revelação a cada 24 horas.</div>
+<div id="dailyTimer" class="daily-timer" aria-live="polite"></div>
 </section>
 <section class="section booking"><h2>Agende sua consulta</h2><p class="section-lead">Atendimento exclusivamente online • WhatsApp ou ligação</p>
 <div class="contact-actions"><a class="btn whats" href="https://wa.me/5566996323229?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20no%20Templo%20Sagrado." target="_blank" rel="noopener">☏ Agendar pelo WhatsApp</a><a class="btn call" href="tel:+5566996323229">☎ Ligar para Isabelly</a></div>
@@ -172,49 +180,101 @@ footer{text-align:center;padding:28px 16px 38px;border-top:0;color:var(--muted);
 <footer>☾ TEMPLO SAGRADO ☽<br>Um espaço de acolhimento, simbolismo e reflexão.</footer>
 <script>
 const deck=[
-{name:"O Louco",symbol:"✧",creature:"🦋",effect:"wind",message:"Um novo começo convida à curiosidade, coragem e abertura ao inesperado."},
-{name:"O Mago",symbol:"✦",creature:"🦊",effect:"sun",message:"Talentos e recursos podem se unir quando existe intenção e iniciativa."},
-{name:"A Sacerdotisa",symbol:"☾",creature:"🦉",effect:"sky",message:"Silêncio e observação ajudam a ouvir a própria intuição."},
-{name:"A Imperatriz",symbol:"❀",creature:"🦌",effect:"nature",message:"Criatividade, cuidado e crescimento ganham espaço."},
-{name:"O Imperador",symbol:"♜",creature:"🦁",effect:"sun",message:"Organização e responsabilidade ajudam a construir estabilidade."},
-{name:"O Hierofante",symbol:"✥",creature:"🐘",effect:"nature",message:"Tradição, aprendizado e troca de experiências podem orientar escolhas."},
-{name:"Os Enamorados",symbol:"♡",creature:"🕊️",effect:"wind",message:"Escolhas importantes pedem alinhamento entre valores e atitudes."},
-{name:"O Carro",symbol:"➤",creature:"🐎",effect:"wind",message:"Determinação e foco ajudam a avançar apesar dos desafios."},
-{name:"A Justiça",symbol:"⚖",creature:"🦅",effect:"sky",message:"Clareza, equilíbrio e responsabilidade são importantes nas decisões."},
-{name:"O Eremita",symbol:"☽",creature:"🐺",effect:"sky",message:"Um tempo de pausa pode trazer perspectiva e autoconhecimento."},
-{name:"A Roda da Fortuna",symbol:"◎",creature:"🦋",effect:"wind",message:"Ciclos mudam; flexibilidade ajuda a atravessar novas fases."},
-{name:"A Força",symbol:"♌",creature:"🐅",effect:"fire",message:"Coragem também é agir com calma, firmeza e compaixão."},
-{name:"O Enforcado",symbol:"⟡",creature:"🪶",effect:"wind",message:"Mudar o ponto de vista pode revelar caminhos diferentes."},
-{name:"A Morte",symbol:"✧",creature:"🦋",effect:"fire",message:"O fim simbólico de um ciclo abre espaço para transformação."},
-{name:"A Temperança",symbol:"♨",creature:"🔥",effect:"fire",message:"Equilíbrio, paciência e transformação. O fogo simboliza a energia que renova."},
-{name:"O Diabo",symbol:"♜",creature:"🐍",effect:"fire",message:"Reconhecer hábitos e limites é um passo para escolhas mais conscientes."},
-{name:"A Torre",symbol:"⚡",creature:"🌋",effect:"fire",message:"Mudanças inesperadas podem convidar a rever estruturas e prioridades."},
-{name:"A Estrela",symbol:"✦",creature:"🦅",effect:"sky",message:"Esperança, renovação e confiança no caminho. A águia representa visão e liberdade."},
-{name:"A Lua",symbol:"☾",creature:"🌊",effect:"water",message:"Intuição, sensibilidade e mistérios. As ondas representam emoções em movimento."},
-{name:"O Sol",symbol:"☀",creature:"🦁",effect:"sun",message:"Clareza, vitalidade e alegria ajudam a reconhecer novas possibilidades."},
-{name:"O Julgamento",symbol:"♬",creature:"🕊️",effect:"sky",message:"Reflexão e consciência podem marcar o início de uma nova etapa."},
-{name:"O Mundo",symbol:"◎",creature:"🐬",effect:"water",message:"Conclusão de um ciclo, integração e abertura para novas experiências."}
+{name:"O Louco",symbol:"✧",creature:"✧",effect:"wind",message:"Um novo começo convida à curiosidade, coragem e abertura ao inesperado."},
+{name:"O Mago",symbol:"✦",creature:"✦",effect:"sun",message:"Talentos e recursos podem se unir quando existe intenção e iniciativa."},
+{name:"A Sacerdotisa",symbol:"☾",creature:"☾",effect:"sky",message:"Silêncio e observação ajudam a ouvir a própria intuição."},
+{name:"A Imperatriz",symbol:"❀",creature:"❀",effect:"nature",message:"Criatividade, cuidado e crescimento ganham espaço."},
+{name:"O Imperador",symbol:"♜",creature:"♜",effect:"sun",message:"Organização e responsabilidade ajudam a construir estabilidade."},
+{name:"O Hierofante",symbol:"✥",creature:"✥",effect:"nature",message:"Tradição, aprendizado e troca de experiências podem orientar escolhas."},
+{name:"Os Enamorados",symbol:"♡",creature:"♡",effect:"wind",message:"Escolhas importantes pedem alinhamento entre valores e atitudes."},
+{name:"O Carro",symbol:"➤",creature:"➤",effect:"wind",message:"Determinação e foco ajudam a avançar apesar dos desafios."},
+{name:"A Justiça",symbol:"⚖",creature:"⚖",effect:"sky",message:"Clareza, equilíbrio e responsabilidade são importantes nas decisões."},
+{name:"O Eremita",symbol:"☽",creature:"☽",effect:"sky",message:"Um tempo de pausa pode trazer perspectiva e autoconhecimento."},
+{name:"A Roda da Fortuna",symbol:"◎",creature:"◎",effect:"wind",message:"Ciclos mudam; flexibilidade ajuda a atravessar novas fases."},
+{name:"A Força",symbol:"♌",creature:"♌",effect:"fire",message:"Coragem também é agir com calma, firmeza e compaixão."},
+{name:"O Enforcado",symbol:"⟡",creature:"⟡",effect:"wind",message:"Mudar o ponto de vista pode revelar caminhos diferentes."},
+{name:"A Morte",symbol:"✧",creature:"✧",effect:"fire",message:"O fim simbólico de um ciclo abre espaço para transformação."},
+{name:"A Temperança",symbol:"♨",creature:"♨",effect:"fire",message:"Equilíbrio, paciência e transformação. O fogo simboliza a energia que renova."},
+{name:"O Diabo",symbol:"♜",creature:"♜",effect:"fire",message:"Reconhecer hábitos e limites é um passo para escolhas mais conscientes."},
+{name:"A Torre",symbol:"⚡",creature:"⚡",effect:"fire",message:"Mudanças inesperadas podem convidar a rever estruturas e prioridades."},
+{name:"A Estrela",symbol:"✦",creature:"✦",effect:"sky",message:"Esperança, renovação e confiança no caminho. A águia representa visão e liberdade."},
+{name:"A Lua",symbol:"☾",creature:"☾",effect:"water",message:"Intuição, sensibilidade e mistérios. As ondas representam emoções em movimento."},
+{name:"O Sol",symbol:"☼",creature:"☼",effect:"sun",message:"Clareza, vitalidade e alegria ajudam a reconhecer novas possibilidades."},
+{name:"O Julgamento",symbol:"♬",creature:"♬",effect:"sky",message:"Reflexão e consciência podem marcar o início de uma nova etapa."},
+{name:"O Mundo",symbol:"◎",creature:"◎",effect:"water",message:"Conclusão de um ciclo, integração e abertura para novas experiências."}
 ];
+const DAILY_KEY="temploSagradoDailyDrawV1";
+const COOLDOWN=24*60*60*1000;
 let spreadCards=[];
 let activeCard=null;
-let lastSpread="";
+let pickedIndex=null;
+let cooldownUntil=0;
+let timerInterval=null;
 function shuffleArray(items){
  const arr=[...items];
  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
  return arr;
 }
+function saveDailyState(){
+ try{localStorage.setItem(DAILY_KEY,JSON.stringify({cards:spreadCards.map(c=>c.name),pickedIndex,cooldownUntil}))}catch(e){}
+}
+function loadDailyState(){
+ try{
+  const raw=localStorage.getItem(DAILY_KEY);
+  if(!raw)return false;
+  const saved=JSON.parse(raw);
+  if(!Array.isArray(saved.cards)||saved.cards.length!==3)return false;
+  const restored=saved.cards.map(name=>deck.find(c=>c.name===name));
+  if(restored.some(c=>!c))return false;
+  spreadCards=restored;
+  pickedIndex=Number.isInteger(saved.pickedIndex)?saved.pickedIndex:null;
+  cooldownUntil=Number(saved.cooldownUntil)||0;
+  if(cooldownUntil && Date.now()>=cooldownUntil)return false;
+  return true;
+ }catch(e){return false}
+}
 function renderSpread(){
- const chosen=shuffleArray(deck).slice(0,3);
- const signature=chosen.map(c=>c.name).join("|");
- if(signature===lastSpread){chosen.reverse();if(chosen.map(c=>c.name).join("|")===lastSpread)chosen.push(...shuffleArray(deck.filter(c=>!chosen.includes(c))).slice(0,3-chosen.length))}
- spreadCards=chosen;lastSpread=spreadCards.map(c=>c.name).join("|");
  document.querySelectorAll(".tarot").forEach((el,i)=>{
-  el.classList.remove("launch-fire","launch-sky","launch-water","launch-wind","launch-nature","launch-sun","revealed");
-  el.disabled=false;
-  el.innerHTML='<span class="ornament">✧</span><span class="tap">TOQUE PARA REVELAR</span>';
-  el.setAttribute("aria-label","Revelar uma carta misteriosa, posição "+(i+1));
+  const m=spreadCards[i];
+  el.className="tarot";
+  el.disabled=pickedIndex!==null;
+  el.innerHTML='<span class="ornament">'+["✧","☾","✥"][i]+'</span><span class="tap">'+(pickedIndex===null?"ESCOLHER":"CARTA FECHADA")+'</span>';
+  el.setAttribute("aria-label",pickedIndex===null?"Escolher carta "+(i+1):"Escolha diária já utilizada");
+  if(pickedIndex!==null){
+   el.classList.add("locked");
+   if(i===pickedIndex){
+    el.classList.add("chosen","revealed");
+    el.innerHTML='<span class="ornament">'+m.symbol+'</span><span class="card-name">'+m.name+'</span><span class="tap">SUA CARTA DE HOJE</span>';
+   }
+  }
  });
- document.getElementById("reading").textContent="O baralho foi embaralhado. Três cartas novas aguardam sua escolha.";
+ if(pickedIndex===null){
+  document.getElementById("reading").textContent="Escolha com calma. Você terá uma única revelação a cada 24 horas.";
+ }else{
+  document.getElementById("reading").textContent="Sua carta de hoje foi "+spreadCards[pickedIndex].name+". Uma nova escolha estará disponível quando o contador zerar.";
+ }
+ updateTimer();
+}
+function startNewDay(){
+ spreadCards=shuffleArray(deck).slice(0,3);
+ pickedIndex=null;
+ cooldownUntil=0;
+ saveDailyState();
+ renderSpread();
+}
+function updateTimer(){
+ const el=document.getElementById("dailyTimer");
+ if(pickedIndex===null){el.textContent="";return}
+ const remaining=Math.max(0,cooldownUntil-Date.now());
+ if(remaining===0){
+  startNewDay();
+  el.textContent="Uma nova tiragem está disponível!";
+  return;
+ }
+ const hours=Math.floor(remaining/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
+ el.textContent="Próxima escolha em "+String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
 }
 function makeParticles(effect){
  const host=document.getElementById("stageParticles");host.innerHTML="";
@@ -229,11 +289,13 @@ function makeParticles(effect){
  }
 }
 function reveal(el,index){
- if(activeCard||!spreadCards[index])return;
+ if(activeCard||pickedIndex!==null||!spreadCards[index])return;
  const m=spreadCards[index];
- activeCard={el,original:el.innerHTML,effect:m.effect};
+ pickedIndex=index;
+ cooldownUntil=Date.now()+COOLDOWN;
+ saveDailyState();
+ document.querySelectorAll(".tarot").forEach(card=>{card.disabled=true;card.classList.add("locked")});
  el.classList.add("launch-"+m.effect);
- el.disabled=true;
  const stage=document.getElementById("revealStage");
  stage.classList.remove("fire","sky","water","nature","sun","wind","closing");
  stage.classList.add(m.effect);
@@ -242,11 +304,12 @@ function reveal(el,index){
  document.getElementById("heroTitle").textContent=m.name;
  document.getElementById("heroMessage").textContent=m.message;
  makeParticles(m.effect);
- document.getElementById("reading").textContent="A carta está se transformando...";
+ document.getElementById("reading").textContent="Sua carta está sendo revelada...";
+ activeCard={el,effect:m.effect};
  window.setTimeout(()=>{
   stage.classList.add("active");
   stage.setAttribute("aria-hidden","false");
-  document.getElementById("reading").textContent="Carta revelada: "+m.name+". Toque na carta ampliada para devolvê-la ao lugar.";
+  document.getElementById("reading").textContent="Sua mensagem do dia: "+m.name+".";
  },900);
 }
 function closeReveal(){
@@ -257,17 +320,16 @@ function closeReveal(){
   stage.classList.remove("active","closing","fire","sky","water","nature","sun","wind");
   stage.setAttribute("aria-hidden","true");
   activeCard.el.classList.remove("launch-fire","launch-sky","launch-water","launch-wind","launch-nature","launch-sun");
-  activeCard.el.innerHTML=activeCard.original;
-  activeCard.el.disabled=false;
+  activeCard.el.classList.add("chosen","revealed");
+  activeCard.el.innerHTML='<span class="ornament">'+spreadCards[pickedIndex].symbol+'</span><span class="card-name">'+spreadCards[pickedIndex].name+'</span><span class="tap">SUA CARTA DE HOJE</span>';
   activeCard=null;
+  renderSpread();
  },500);
 }
 document.getElementById("heroCard").addEventListener("click",closeReveal);
-function resetCards(){
- if(activeCard)return;
- renderSpread();
-}
-renderSpread();
+if(!loadDailyState())startNewDay();else renderSpread();
+if(timerInterval)clearInterval(timerInterval);
+timerInterval=window.setInterval(updateTimer,1000);
 function book(service){const msg="Olá, Isabelly! Gostaria de agendar: "+service+". O atendimento é online. Pode me informar os horários disponíveis?";window.open("https://wa.me/5566996323229?text="+encodeURIComponent(msg),"_blank","noopener")}
 </script>
 </body></html>
