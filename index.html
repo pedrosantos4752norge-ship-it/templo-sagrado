@@ -59,6 +59,30 @@ h2{color:var(--gold);font-weight:500;font-size:clamp(26px,6vw,36px);line-height:
 .booking .section-lead{max-width:520px}
 .whats{display:flex;width:min(100%,420px);min-height:58px;margin:24px auto 0;padding:15px 20px;font-size:16px;line-height:1.35}
 .note{font:12px/1.7 Arial,sans-serif;color:#b8a6a0;margin:22px auto 0;max-width:620px}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px auto 0;max-width:440px}
+.contact-actions .btn{flex:1 1 190px;margin:0}
+.call{background:linear-gradient(100deg,#39233b,#62405e)}
+.reveal-stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at center,#57243eeF 0,#1a0c17f7 58%,#09060afc 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility .4s;overflow:hidden}
+.reveal-stage.active{opacity:1;visibility:visible;pointer-events:auto}
+.stage-glow{position:absolute;width:min(90vw,600px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e3b96b30,transparent 68%);animation:pulseGlow 2.6s ease-in-out infinite}
+@keyframes pulseGlow{50%{transform:scale(1.2);opacity:.55}}
+.stage-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stage-particles i{position:absolute;left:var(--x);bottom:-30px;width:var(--s);height:var(--s);border-radius:50%;background:var(--particle,#f1c878);box-shadow:0 0 12px currentColor;opacity:0;animation:particleRise var(--d) ease-out forwards}
+@keyframes particleRise{0%{transform:translateY(0) scale(.3);opacity:0}15%{opacity:.95}100%{transform:translate(var(--drift),-110vh) scale(0);opacity:0}}
+.reveal-stage.fire{background:radial-gradient(circle at center,#8e351c 0,#32101a 55%,#09060afc 100%)}
+.reveal-stage.fire .stage-glow{background:radial-gradient(circle,#ff6b183d,transparent 68%)}
+.hero-card{position:relative;z-index:2;width:min(76vw,310px);height:min(68vh,490px);min-height:360px;border:2px solid var(--gold);border-radius:18px;padding:28px 20px;background:linear-gradient(155deg,#e5ca8e,#a33a4b 54%,#321322);color:#25101a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 0 0 7px #e2c17b20,0 25px 90px #000b;cursor:pointer;transform:translateY(45px) scale(.35) rotateY(90deg);opacity:0}
+.reveal-stage.active .hero-card{animation:cardArrive .85s cubic-bezier(.18,.85,.25,1.15) .12s forwards}
+@keyframes cardArrive{to{transform:translateY(0) scale(1) rotateY(0);opacity:1}}
+.hero-creature{font-size:clamp(52px,15vw,82px);filter:drop-shadow(0 8px 12px #6b241c55);animation:creatureFloat 2.4s ease-in-out infinite}
+@keyframes creatureFloat{50%{transform:translateY(-9px) scale(1.05)}}
+.hero-symbol{font-size:36px;color:#6c2634}
+#heroTitle{font-size:clamp(25px,7vw,34px);text-align:center;color:#3a1722}
+.hero-message{font:15px/1.65 Arial,sans-serif;text-align:center;color:#3d2430;max-width:245px}
+.return-hint{font:10px Arial,sans-serif;letter-spacing:.13em;color:#512637;margin-top:8px}
+.reveal-stage.closing .hero-card{animation:cardReturn .45s ease-in forwards}
+@keyframes cardReturn{to{transform:translateY(45px) scale(.25) rotateY(-90deg);opacity:0}}
+@media(max-height:620px){.hero-card{height:82vh;min-height:0;gap:10px;padding:18px}.hero-creature{font-size:48px}}
 footer{text-align:center;padding:28px 16px 38px;border-top:1px solid #68404a;color:var(--muted);font:12px/1.8 Arial,sans-serif;letter-spacing:.08em}
 @media(max-width:380px){main{width:calc(100% - 24px)}.service-card{padding:19px 16px}.spread{gap:8px}.tarot{padding:7px}.whats{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -87,15 +111,26 @@ footer{text-align:center;padding:28px 16px 38px;border-top:1px solid #68404a;col
 <div id="reading" aria-live="polite">Sua mensagem aguarda. Escolha uma carta para começar.</div>
 <button class="btn shuffle" onclick="resetCards()">⟲ Embaralhar novamente</button>
 </section>
-<section class="section booking"><h2>Agende sua consulta</h2><p class="section-lead">Atendimento online e presencial • Agendamentos pelo WhatsApp</p>
-<a class="btn whats" href="https://wa.me/5566996323229?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20no%20Templo%20Sagrado." target="_blank" rel="noopener">☏ Falar com Isabelly pelo WhatsApp</a>
+<section class="section booking"><h2>Agende sua consulta</h2><p class="section-lead">Atendimento exclusivamente online • WhatsApp ou ligação</p>
+<div class="contact-actions"><a class="btn whats" href="https://wa.me/5566996323229?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20no%20Templo%20Sagrado." target="_blank" rel="noopener">☏ Agendar pelo WhatsApp</a><a class="btn call" href="tel:+5566996323229">☎ Ligar para Isabelly</a></div>
 <p class="note">As leituras são oferecidas como prática espiritual e de entretenimento; não substituem orientação médica, psicológica, jurídica ou financeira.</p></section>
 </main>
-<footer>☾ TEMPLO SAGRADO ☽<br>Um espaço de acolhimento, simbolismo e reflexão.</footer>
+<div class="reveal-stage" id="revealStage" aria-hidden="true"><div class="stage-glow"></div><div class="stage-particles" id="stageParticles"></div><button class="hero-card" id="heroCard" type="button" aria-label="Toque para devolver a carta ao lugar"><span class="hero-creature" id="heroCreature"></span><span class="hero-symbol" id="heroSymbol">✧</span><strong id="heroTitle"></strong><span class="hero-message" id="heroMessage"></span><span class="return-hint">TOQUE NA CARTA PARA VOLTAR</span></button></div>\n<footer>☾ TEMPLO SAGRADO ☽<br>Um espaço de acolhimento, simbolismo e reflexão.</footer>
 <script>
-const messages=[["A Estrela","Renovação, esperança e confiança no caminho."],["A Lua","Escute sua intuição e reserve tempo para compreender o que sente."],["O Mundo","Conclusão de um ciclo e abertura para novas possibilidades."],["A Imperatriz","Criatividade, cuidado e crescimento."],["A Temperança","Paciência, equilíbrio e harmonia entre diferentes aspectos."],["O Sol","Clareza, vitalidade e reconhecimento das pequenas conquistas."]];
-function reveal(el){if(el.classList.contains("revealed"))return;const m=messages[Math.floor(Math.random()*messages.length)];el.classList.add("revealed");el.innerHTML='<span class="ornament">✦</span><span class="card-name">'+m[0]+'</span>';document.getElementById("reading").textContent=m[0]+" — "+m[1]+" (mensagem simbólica, para reflexão)."}
-function resetCards(){document.querySelectorAll(".tarot").forEach((el,i)=>{el.classList.remove("revealed");el.innerHTML='<span class="ornament">'+["☾","✧","☼"][i]+'</span><span class="tap">TOQUE PARA REVELAR</span>'});document.getElementById("reading").textContent="As cartas foram embaralhadas. Escolha uma novamente."}
-function book(service){const msg="Olá, Isabelly! Gostaria de agendar: "+service+". Pode me informar os horários disponíveis?";window.open("https://wa.me/5566996323229?text="+encodeURIComponent(msg),"_blank","noopener")}
+const messages=[
+{name:"A Estrela",symbol:"✦",creature:"🦅",effect:"sky",message:"Renovação, esperança e confiança no caminho."},
+{name:"A Lua",symbol:"☾",creature:"🐺",effect:"moon",message:"Escute sua intuição e reserve tempo para compreender o que sente."},
+{name:"O Mundo",symbol:"◎",creature:"🦋",effect:"wind",message:"Conclusão de um ciclo e abertura para novas possibilidades."},
+{name:"A Imperatriz",symbol:"❀",creature:"🦌",effect:"nature",message:"Criatividade, cuidado e crescimento."},
+{name:"A Temperança",symbol:"♨",creature:"🔥",effect:"fire",message:"Paciência, equilíbrio e harmonia entre diferentes aspectos."},
+{name:"O Sol",symbol:"☀",creature:"🦁",effect:"sun",message:"Clareza, vitalidade e reconhecimento das pequenas conquistas."}
+];
+let activeCard=null;
+function makeParticles(){const host=document.getElementById("stageParticles");host.innerHTML="";for(let i=0;i<34;i++){const p=document.createElement("i");p.style.setProperty("--x",Math.random()*100+"%");p.style.setProperty("--s",(3+Math.random()*7)+"px");p.style.setProperty("--d",(2+Math.random()*3)+"s");p.style.setProperty("--drift",(Math.random()*140-70)+"px");if(activeCard.effect==="fire")p.style.setProperty("--particle",i%2?"#ff8a35":"#ffd36a");host.appendChild(p)}}
+function closeReveal(){const stage=document.getElementById("revealStage");stage.classList.add("closing");setTimeout(()=>{stage.classList.remove("active","closing","fire");stage.setAttribute("aria-hidden","true");if(activeCard){activeCard.el.classList.remove("revealed");activeCard.el.innerHTML=activeCard.original;activeCard=null}},460)}
+function reveal(el){if(activeCard)return;const m=messages[Math.floor(Math.random()*messages.length)];activeCard={el,original:el.innerHTML,effect:m.effect};el.classList.add("revealed");el.innerHTML='<span class="ornament">'+m.symbol+'</span><span class="card-name">'+m.name+'</span>';const stage=document.getElementById("revealStage");stage.classList.remove("fire");if(m.effect==="fire")stage.classList.add("fire");document.getElementById("heroCreature").textContent=m.creature;document.getElementById("heroSymbol").textContent=m.symbol;document.getElementById("heroTitle").textContent=m.name;document.getElementById("heroMessage").textContent=m.message;stage.classList.add("active");stage.setAttribute("aria-hidden","false");makeParticles();document.getElementById("reading").textContent="Carta revelada: "+m.name+". Toque na carta ampliada para devolvê-la ao lugar."}
+document.getElementById("heroCard").addEventListener("click",closeReveal);
+function resetCards(){if(activeCard)return;document.querySelectorAll(".tarot").forEach((el,i)=>{el.classList.remove("revealed");el.innerHTML='<span class="ornament">'+["☾","✧","☼"][i]+'</span><span class="tap">TOQUE PARA REVELAR</span>'});document.getElementById("reading").textContent="As cartas foram embaralhadas. Escolha uma novamente."}
+function book(service){const msg="Olá, Isabelly! Gostaria de agendar: "+service+". O atendimento é online. Pode me informar os horários disponíveis?";window.open("https://wa.me/5566996323229?text="+encodeURIComponent(msg),"_blank","noopener")}
 </script>
 </body></html>
