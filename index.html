@@ -123,6 +123,22 @@ h2{color:var(--gold);font-weight:500;font-size:clamp(26px,6vw,36px);line-height:
 footer{text-align:center;padding:28px 16px 38px;border-top:0;color:var(--muted);font:12px/1.8 Arial,sans-serif;letter-spacing:.08em}
 @media(max-width:380px){main{width:calc(100% - 24px)}.service-card{padding:19px 16px}.spread{gap:8px}.tarot{padding:7px}.whats{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Camadas corrigidas: os efeitos ficam atras do texto, nunca por cima dele. */
+.hero-card{isolation:isolate;overflow:hidden}
+.hero-card>*{position:relative;z-index:2;opacity:1;filter:none}
+.hero-card:before{z-index:0;inset:0!important;opacity:0;pointer-events:none}
+.reveal-stage.fire .hero-card:before{z-index:0;opacity:1;inset:0!important}
+.reveal-stage.water .hero-card:before{z-index:0;opacity:1;inset:auto -30% -18%!important}
+.reveal-stage.sky .hero-card:before{z-index:0;opacity:0}
+#heroTitle{color:#27131b!important;text-shadow:0 1px 0 #fff5;opacity:1!important}
+.hero-message{color:#291720!important;text-shadow:0 1px 0 #fff5;opacity:1!important;font-weight:600}
+.hero-symbol,.hero-creature,.return-hint{opacity:1!important;filter:none}
+.reveal-stage .hero-card{backface-visibility:hidden}
+.tarot{transition:transform .35s,filter .35s,opacity .35s}
+.tarot .ornament{display:block}
+@media(max-width:430px){.reveal-stage{padding:14px}.hero-card{width:min(82vw,340px);height:min(70dvh,560px);min-height:390px;padding:24px 18px;gap:16px}.hero-message{font-size:16px;line-height:1.7;max-width:270px}#heroTitle{font-size:30px}}
+
 </style>
 </head>
 <body>
@@ -155,13 +171,52 @@ footer{text-align:center;padding:28px 16px 38px;border-top:0;color:var(--muted);
 <div class="reveal-stage" id="revealStage" aria-hidden="true"><div class="stage-glow"></div><div class="stage-particles" id="stageParticles"></div><button class="hero-card" id="heroCard" type="button" aria-label="Toque para devolver a carta ao lugar"><span class="hero-creature" id="heroCreature"></span><span class="hero-symbol" id="heroSymbol">✧</span><strong id="heroTitle"></strong><span class="hero-message" id="heroMessage"></span><span class="return-hint">TOQUE NA CARTA PARA VOLTAR</span></button></div>
 <footer>☾ TEMPLO SAGRADO ☽<br>Um espaço de acolhimento, simbolismo e reflexão.</footer>
 <script>
-const messages=[
+const deck=[
+{name:"O Louco",symbol:"✧",creature:"🦋",effect:"wind",message:"Um novo começo convida à curiosidade, coragem e abertura ao inesperado."},
+{name:"O Mago",symbol:"✦",creature:"🦊",effect:"sun",message:"Talentos e recursos podem se unir quando existe intenção e iniciativa."},
+{name:"A Sacerdotisa",symbol:"☾",creature:"🦉",effect:"sky",message:"Silêncio e observação ajudam a ouvir a própria intuição."},
+{name:"A Imperatriz",symbol:"❀",creature:"🦌",effect:"nature",message:"Criatividade, cuidado e crescimento ganham espaço."},
+{name:"O Imperador",symbol:"♜",creature:"🦁",effect:"sun",message:"Organização e responsabilidade ajudam a construir estabilidade."},
+{name:"O Hierofante",symbol:"✥",creature:"🐘",effect:"nature",message:"Tradição, aprendizado e troca de experiências podem orientar escolhas."},
+{name:"Os Enamorados",symbol:"♡",creature:"🕊️",effect:"wind",message:"Escolhas importantes pedem alinhamento entre valores e atitudes."},
+{name:"O Carro",symbol:"➤",creature:"🐎",effect:"wind",message:"Determinação e foco ajudam a avançar apesar dos desafios."},
+{name:"A Justiça",symbol:"⚖",creature:"🦅",effect:"sky",message:"Clareza, equilíbrio e responsabilidade são importantes nas decisões."},
+{name:"O Eremita",symbol:"☽",creature:"🐺",effect:"sky",message:"Um tempo de pausa pode trazer perspectiva e autoconhecimento."},
+{name:"A Roda da Fortuna",symbol:"◎",creature:"🦋",effect:"wind",message:"Ciclos mudam; flexibilidade ajuda a atravessar novas fases."},
+{name:"A Força",symbol:"♌",creature:"🐅",effect:"fire",message:"Coragem também é agir com calma, firmeza e compaixão."},
+{name:"O Enforcado",symbol:"⟡",creature:"🪶",effect:"wind",message:"Mudar o ponto de vista pode revelar caminhos diferentes."},
+{name:"A Morte",symbol:"✧",creature:"🦋",effect:"fire",message:"O fim simbólico de um ciclo abre espaço para transformação."},
 {name:"A Temperança",symbol:"♨",creature:"🔥",effect:"fire",message:"Equilíbrio, paciência e transformação. O fogo simboliza a energia que renova."},
+{name:"O Diabo",symbol:"♜",creature:"🐍",effect:"fire",message:"Reconhecer hábitos e limites é um passo para escolhas mais conscientes."},
+{name:"A Torre",symbol:"⚡",creature:"🌋",effect:"fire",message:"Mudanças inesperadas podem convidar a rever estruturas e prioridades."},
 {name:"A Estrela",symbol:"✦",creature:"🦅",effect:"sky",message:"Esperança, renovação e confiança no caminho. A águia representa visão e liberdade."},
-{name:"A Lua",symbol:"☾",creature:"🌊",effect:"water",message:"Intuição, sensibilidade e mistérios. As ondas representam emoções em movimento."}
+{name:"A Lua",symbol:"☾",creature:"🌊",effect:"water",message:"Intuição, sensibilidade e mistérios. As ondas representam emoções em movimento."},
+{name:"O Sol",symbol:"☀",creature:"🦁",effect:"sun",message:"Clareza, vitalidade e alegria ajudam a reconhecer novas possibilidades."},
+{name:"O Julgamento",symbol:"♬",creature:"🕊️",effect:"sky",message:"Reflexão e consciência podem marcar o início de uma nova etapa."},
+{name:"O Mundo",symbol:"◎",creature:"🐬",effect:"water",message:"Conclusão de um ciclo, integração e abertura para novas experiências."}
 ];
+let spreadCards=[];
 let activeCard=null;
-function makeParticles(){
+let lastSpread="";
+function shuffleArray(items){
+ const arr=[...items];
+ for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+ return arr;
+}
+function renderSpread(){
+ const chosen=shuffleArray(deck).slice(0,3);
+ const signature=chosen.map(c=>c.name).join("|");
+ if(signature===lastSpread){chosen.reverse();if(chosen.map(c=>c.name).join("|")===lastSpread)chosen.push(...shuffleArray(deck.filter(c=>!chosen.includes(c))).slice(0,3-chosen.length))}
+ spreadCards=chosen;lastSpread=spreadCards.map(c=>c.name).join("|");
+ document.querySelectorAll(".tarot").forEach((el,i)=>{
+  el.classList.remove("launch-fire","launch-sky","launch-water","launch-wind","launch-nature","launch-sun","revealed");
+  el.disabled=false;
+  el.innerHTML='<span class="ornament">✧</span><span class="tap">TOQUE PARA REVELAR</span>';
+  el.setAttribute("aria-label","Revelar uma carta misteriosa, posição "+(i+1));
+ });
+ document.getElementById("reading").textContent="O baralho foi embaralhado. Três cartas novas aguardam sua escolha.";
+}
+function makeParticles(effect){
  const host=document.getElementById("stageParticles");host.innerHTML="";
  for(let i=0;i<64;i++){
   const p=document.createElement("i");
@@ -169,51 +224,50 @@ function makeParticles(){
   p.style.setProperty("--s",(4+Math.random()*12)+"px");
   p.style.setProperty("--d",(1.1+Math.random()*2.2)+"s");
   p.style.setProperty("--drift",(Math.random()*220-110)+"px");
-  p.style.setProperty("--particle",activeCard.effect==="fire"?(i%2?"#ff7a22":"#ffe08a"):activeCard.effect==="water"?(i%2?"#8deaff":"#efffff"):"#e6edff");
+  p.style.setProperty("--particle",effect==="fire"?(i%2?"#ff7a22":"#ffe08a"):effect==="water"?(i%2?"#8deaff":"#efffff"):effect==="nature"?"#b9e58a":"#e6edff");
   host.appendChild(p);
  }
 }
 function reveal(el,index){
- if(activeCard)return;
- const m=messages[index];
+ if(activeCard||!spreadCards[index])return;
+ const m=spreadCards[index];
  activeCard={el,original:el.innerHTML,effect:m.effect};
  el.classList.add("launch-"+m.effect);
+ el.disabled=true;
  const stage=document.getElementById("revealStage");
- stage.classList.remove("fire","sky","water","closing");
+ stage.classList.remove("fire","sky","water","nature","sun","wind","closing");
  stage.classList.add(m.effect);
  document.getElementById("heroCreature").textContent=m.creature;
  document.getElementById("heroSymbol").textContent=m.symbol;
  document.getElementById("heroTitle").textContent=m.name;
  document.getElementById("heroMessage").textContent=m.message;
- makeParticles();
+ makeParticles(m.effect);
  document.getElementById("reading").textContent="A carta está se transformando...";
  window.setTimeout(()=>{
   stage.classList.add("active");
   stage.setAttribute("aria-hidden","false");
   document.getElementById("reading").textContent="Carta revelada: "+m.name+". Toque na carta ampliada para devolvê-la ao lugar.";
- },880);
+ },900);
 }
 function closeReveal(){
  if(!activeCard)return;
  const stage=document.getElementById("revealStage");
  stage.classList.add("closing");
  window.setTimeout(()=>{
-  stage.classList.remove("active","closing","fire","sky","water");
+  stage.classList.remove("active","closing","fire","sky","water","nature","sun","wind");
   stage.setAttribute("aria-hidden","true");
-  activeCard.el.classList.remove("launch-fire","launch-sky","launch-water");
+  activeCard.el.classList.remove("launch-fire","launch-sky","launch-water","launch-wind","launch-nature","launch-sun");
   activeCard.el.innerHTML=activeCard.original;
+  activeCard.el.disabled=false;
   activeCard=null;
  },500);
 }
 document.getElementById("heroCard").addEventListener("click",closeReveal);
 function resetCards(){
  if(activeCard)return;
- document.querySelectorAll(".tarot").forEach((el,i)=>{
-  el.classList.remove("launch-fire","launch-sky","launch-water");
-  el.innerHTML='<span class="ornament">'+["🔥","🦅","🌊"][i]+'</span><span class="tap">TOQUE PARA REVELAR</span>';
- });
- document.getElementById("reading").textContent="As cartas foram embaralhadas. Escolha uma novamente.";
+ renderSpread();
 }
+renderSpread();
 function book(service){const msg="Olá, Isabelly! Gostaria de agendar: "+service+". O atendimento é online. Pode me informar os horários disponíveis?";window.open("https://wa.me/5566996323229?text="+encodeURIComponent(msg),"_blank","noopener")}
 </script>
 </body></html>
